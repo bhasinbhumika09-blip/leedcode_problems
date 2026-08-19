@@ -5,42 +5,42 @@
 #include <stdio.h>
 
 int main() {
-    int a[10],n,i;
-    printf("Enter the number of elements:");
-    scanf("%d",&n);
-    
-    printf("enter array elements:");
-    for(i=0;i<n;i++){
-        scanf("%d",&a[i]);
+    int a[10], n, i;
+    printf("Enter the number of elements in first array: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements: ");
+    for(i = 0; i < n; i++){
+        scanf("%d", &a[i]);
     }
-    
-    int b[10],m,j;
-    printf("Enter the number of elements:");
-    scanf("%d",&m);
-    
-    printf("enter array elements:");
-    for(j=0;j<m;j++){
-        scanf("%d",&b[j]);
+
+    int b[10], m, j;
+    printf("Enter the number of elements in second array: ");
+    scanf("%d", &m);
+
+    printf("Enter array elements: ");
+    for(j = 0; j < m; j++){
+        scanf("%d", &b[j]);
     }
-    
-    int found = 0;   // flag: track karega match mila ya nahi
-    
-    for(i=0;i<n;i++){
-        for(j=0;j<m;j++){
-            if(a[i]==b[j]){
-                printf("minimum integer common: %d\n", a[i]);
-                found = 1;
-                break;       // inner loop rok do, match mil gaya
-            }
+
+    i = 0;
+    j = 0;
+    int result = -1;
+
+    while(i < n && j < m){
+        if(a[i] == b[j]){
+            result = a[i];
+            break;
         }
-        if(found){
-            break;           // outer loop bhi rok do
+        else if(a[i] < b[j]){
+            i++;
+        }
+        else{
+            j++;
         }
     }
-    
-    if(found == 0){
-        printf("no common: -1\n");
-    }
-    
+
+    printf("Minimum common integer: %d\n", result);
+
     return 0;
 }
